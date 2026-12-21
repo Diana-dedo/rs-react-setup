@@ -25,4 +25,14 @@ describe('App routing', () => {
 
     expect(screen.getByRole('heading', { name: /404/iu })).toBeInTheDocument();
   });
+
+  it('renders about page when navigating to /about', () => {
+    render(
+      <MemoryRouter initialEntries={['/about']}>
+        <App />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole('heading', { name: /about/iu })).toBeInTheDocument();
+  });
 });
