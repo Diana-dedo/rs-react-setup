@@ -1,11 +1,28 @@
 import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import { describe, expect, it } from 'vitest';
 import { App } from './App';
 
-// Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
-// Replace / expand with real behavior tests as you build the app (see TASK.md, Feature 8).
-describe('App', () => {
-  it('renders the starting heading', () => {
-    render(<App />);
-    expect(screen.getByRole('heading', { name: /character catalog/iu })).toBeInTheDocument();
+describe('App routing', () => {
+  it('renders navigation and redirects to characters page by default', () => {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <App />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole('link', { name: /characters/iu })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /about/iu })).toBeInTheDocument();
+    expect(screen.getByText(/characters list coming soon/iu)).toBeInTheDocument();
+  });
+
+  it('renders 404 page on unknown route', () => {
+    render(
+      <MemoryRouter initialEntries={['/unknown-route']}>
+        <App />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole('heading', { name: /404/iu })).toBeInTheDocument();
   });
 });
