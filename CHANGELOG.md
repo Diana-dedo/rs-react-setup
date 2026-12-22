@@ -25,3 +25,11 @@
 - **Decision & justification:** Followed Declarative mode and Option A URL schema (`/characters?page=1`, `/about`, `*` fallback).
 - **Concepts explained:** Difference between `BrowserRouter` (browser History API bridge), `Routes` (route matcher), and `Route` (individual path-to-element rule), plus `.tsx` vs `.ts` files.
 - **TODO:** Implement Rick & Morty API client, `CatalogPage` with URL-synced pagination and search, `CharacterDetails` via nested `Outlet`, unit tests, and Playwright E2E tests.
+
+## 2026-12-22 — Update AboutPage link and define Character API types
+
+- **Did:** Updated `AboutPage` to link directly to the RS School React course (`https://rs.school`) and created TypeScript interfaces (`Character`, `ApiInfo`, `CharactersResponse`) in `src/types/character.ts`.
+- **Options considered:** n/a (addressing reviewer feedback on `AboutPage` and modeling Rick & Morty API response shapes).
+- **Decision & justification:** Modeled nested `origin` and `location` fields as `{ name: string }` to match the JSON structure returned by Rick & Morty API.
+- **Concepts explained:** How nested JSON objects in REST API responses map to nested TypeScript interface properties (`origin: { name: string }`).
+- **TODO:** Implement `src/api/rickAndMortyApi.ts`, build `CatalogPage` with pagination/search and `CharacterDetails` via nested `Outlet`, and write unit + E2E tests.

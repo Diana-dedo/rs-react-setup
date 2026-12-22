@@ -3,7 +3,7 @@ export function AboutPage() {
     <div>
       <h1>About</h1>
       <p>My name is Diana. I study react in RSshool.</p>
-      <a href="https://rs.school" target="_blank" rel="noreferrer">
+      <a href="https://rs.school/courses/reactjs" target="_blank" rel="noreferrer">
         RS School React Course
       </a>
     </div>
