@@ -33,3 +33,11 @@
 - **Decision & justification:** Modeled nested `origin` and `location` fields as `{ name: string }` to match the JSON structure returned by Rick & Morty API.
 - **Concepts explained:** How nested JSON objects in REST API responses map to nested TypeScript interface properties (`origin: { name: string }`).
 - **TODO:** Implement `src/api/rickAndMortyApi.ts`, build `CatalogPage` with pagination/search and `CharacterDetails` via nested `Outlet`, and write unit + E2E tests.
+
+## 2026-12-22 — Implement Rick & Morty API client
+
+- **Did:** Created `src/api/rickAndMortyApi.ts` with `fetchCharacters` (supporting page, search query, 404 empty fallback, and `AbortSignal`) and `fetchCharacterById`.
+- **Options considered:** n/a (implementing data layer for the chosen URL schema).
+- **Decision & justification:** Handled 404 responses on character search by returning an empty `results` array instead of throwing an error, so empty search results render gracefully.
+- **Concepts explained:** `async`/`await` execution flow, `URLSearchParams` query building, and template literals with `AbortSignal`.
+- **TODO:** Implement `CatalogPage` with URL-synced pagination/search and `CharacterDetails` via nested `Outlet`, then add unit and E2E tests.
