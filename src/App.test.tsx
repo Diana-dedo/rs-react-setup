@@ -1,10 +1,24 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
 
 describe('App routing', () => {
-  it('renders navigation and redirects to characters page by default', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('renders navigation and catalog search on default route', () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: () =>
+        Promise.resolve({
+          info: { count: 0, pages: 0, next: null, prev: null },
+          results: [],
+        }),
+    } as Response);
+
     render(
       <MemoryRouter initialEntries={['/']}>
         <App />
@@ -13,7 +27,7 @@ describe('App routing', () => {
 
     expect(screen.getByRole('link', { name: /characters/iu })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /about/iu })).toBeInTheDocument();
-    expect(screen.getByText(/characters list coming soon/iu)).toBeInTheDocument();
+    expect(screen.getByPlaceholderText(/search characters/iu)).toBeInTheDocument();
   });
 
   it('renders 404 page on unknown route', () => {

@@ -7,8 +7,10 @@
  * you go, and record each decision in CHANGELOG.md.
  */
 import { Navigate, Route, Routes } from 'react-router';
+import { CharacterDetails } from './components/CharacterDetails';
 import { Layout } from './components/Layout';
 import { AboutPage } from './pages/AboutPage';
+import { CatalogPage } from './pages/CatalogPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 export function App() {
@@ -16,7 +18,9 @@ export function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Navigate to="/characters?page=1" replace />} />
-        <Route path="characters" element={<div>Characters list coming soon</div>} />
+        <Route path="characters" element={<CatalogPage />}>
+          <Route path=":characterId" element={<CharacterDetails />} />
+        </Route>
         <Route path="about" element={<AboutPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

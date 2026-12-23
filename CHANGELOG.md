@@ -41,3 +41,19 @@
 - **Decision & justification:** Handled 404 responses on character search by returning an empty `results` array instead of throwing an error, so empty search results render gracefully.
 - **Concepts explained:** `async`/`await` execution flow, `URLSearchParams` query building, and template literals with `AbortSignal`.
 - **TODO:** Implement `CatalogPage` with URL-synced pagination/search and `CharacterDetails` via nested `Outlet`, then add unit and E2E tests.
+
+## 2026-12-22 — Implement CharacterDetails component
+
+- **Did:** Created `src/components/CharacterDetails.tsx` using `useParams` for the character ID, `useEffect` with `AbortController` for data fetching, loading/error states, and a `Link` close control preserving current query parameters.
+- **Options considered:** n/a (implementing master-detail view for the chosen URL schema).
+- **Decision & justification:** Used `Link` with `searchParams.toString()` for the Close button so closing the detail panel preserves the active page and search query in the URL.
+- **Concepts explained:** How to distinguish components, hooks (`use*`), and plain helper functions; array destructuring in `useState`; `useParams` vs `useSearchParams`; and `AbortController` cleanup inside `useEffect`.
+- **TODO:** Build `CatalogPage.tsx` with search input, URL-synced pagination, and nested `Outlet`, wire it into `App.tsx`, and add Vitest + Playwright tests.
+
+## 2026-12-23 — Implement CatalogPage, CharacterList, Pagination & useAsyncFetch
+
+- **Did:** Created reusable `useAsyncFetch` hook, `CharacterList`, `Pagination`, and `CatalogPage` with URL-synced pagination (`?page=1`), search query (`?search=...` resetting page to 1), and nested `Outlet` for `CharacterDetails` in `src/App.tsx`.
+- **Options considered:** Inline loading state inside `useEffect` vs deriving `isLoading` from key comparison in `useAsyncFetch`, weighed by React 19 `set-state-in-effect` rule compliance and avoiding cascading renders.
+- **Decision & justification:** Extracted `useAsyncFetch` and derived `isLoading` from the active request key to satisfy React 19 lint rules cleanly and keep components modular under 50 lines.
+- **Concepts explained:** Why synchronous `setState` inside `useEffect` triggers cascading renders and how deriving loading state from request keys solves it cleanly.
+- **TODO:** Write Vitest + RTL unit tests for catalog, pagination, search, and details (with mocked fetch), and add Playwright E2E specs covering all user journeys.
