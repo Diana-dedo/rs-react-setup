@@ -1,1 +1,25 @@
 # Decision log — Mini-shop (Task 3)
+
+## Decision 1: State Management Library — Redux Toolkit
+
+- **Date:** 2026-12-27
+- **Decision:** Use **Redux Toolkit** (`@reduxjs/toolkit` and `react-redux`) for global state management.
+- **Rationale:** Redux Toolkit provides a strict, predictable architecture that scales safely as the project grows. From a learning perspective, working with slices, actions, and typed hooks gives deeper hands-on understanding of structured state management flows (and pairs naturally with RTK Query in Task 4).
+
+## Decision 2: Store Shape and Derived Cart Totals
+
+- **Date:** 2026-12-27
+- **Decision:** Split the Redux store into two slices (`products` and `cart`), store essential product snapshots (`id`, `title`, `price`, `image`, `quantity`) inside `cart.items`, and compute `totalCount` and `totalPrice` via selectors rather than storing them in state.
+- **Rationale:** Keeping product details inside cart items makes the cart self-contained and immediately renderable from `localStorage` without waiting for catalog fetches. Computing totals dynamically via selectors prevents state desynchronization bugs.
+
+## Decision 3: Context vs Store (Theme in Context, Cart in Store)
+
+- **Date:** 2026-12-27
+- **Decision:** Keep the light/dark theme in React Context (`ThemeContext`) and keep products and cart state in the Redux store.
+- **Rationale:** React Context triggers re-renders in all consuming components whenever its value changes. This makes it ideal for infrequent global UI changes like theme toggling (where most of the app needs to update), but inefficient for frequently changing state like cart quantities, where Redux selectors ensure only subscribed components re-render.
+
+## Decision 4: E2E Test Scope and File Structure
+
+- **Date:** 2026-12-27
+- **Decision:** Cover the four core user journeys (add to cart, update item quantity, cart persistence across reloads/navigation, and theme switching) split into two separate spec files: `e2e/cart.spec.ts` and `e2e/theme.spec.ts`.
+- **Rationale:** Separating cart flows from theme switching keeps test suites focused, readable, and easier to maintain.
