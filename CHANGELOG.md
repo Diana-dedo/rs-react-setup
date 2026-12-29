@@ -23,3 +23,9 @@
 - **Date:** 2026-12-27
 - **Decision:** Cover the four core user journeys (add to cart, update item quantity, cart persistence across reloads/navigation, and theme switching) split into two separate spec files: `e2e/cart.spec.ts` and `e2e/theme.spec.ts`.
 - **Rationale:** Separating cart flows from theme switching keeps test suites focused, readable, and easier to maintain.
+
+## Decision 5: Cart Persistence via preloadedState and store.subscribe
+
+- **Date:** 2026-12-29
+- **Decision:** Hydrate initial cart state using `configureStore`'s `preloadedState` with `try/catch` validation, and persist updates to `localStorage` via `store.subscribe()`.
+- **Rationale:** Keeps storage synchronization decoupled from React components while safely guarding against corrupted JSON in `localStorage`.
