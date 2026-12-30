@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "title": "Classic Backpack",
+    "price": 49.99,
+    "description": "Durable everyday backpack with laptop compartment.",
+    "category": "accessories",
+    "image": "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='120' height='120'><rect width='120' height='120' rx='16' fill='%233b82f6'/><text x='60' y='68' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'>Backpack</text></svg>"
+  },
+  {
+    "id": 2,
+    "title": "Wireless Headphones",
+    "price": 89.5,
+    "description": "Noise-cancelling over-ear wireless headphones.",
+    "category": "electronics",
+    "image": "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='120' height='120'><rect width='120' height='120' rx='16' fill='%238b5cf6'/><text x='60' y='68' font-size='14' text-anchor='middle' fill='white' font-family='sans-serif'>Headphones</text></svg>"
+  },
+  {
+    "id": 3,
+    "title": "Cotton T-Shirt",
+    "price": 19.99,
+    "description": "Soft organic cotton crewneck t-shirt.",
+    "category": "clothing",
+    "image": "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='120' height='120'><rect width='120' height='120' rx='16' fill='%2310b981'/><text x='60' y='68' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'>T-Shirt</text></svg>"
+  },
+  {
+    "id": 4,
+    "title": "Ceramic Coffee Mug",
+    "price": 14.0,
+    "description": "Minimalist 350ml matte ceramic mug.",
+    "category": "home",
+    "image": "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='120' height='120'><rect width='120' height='120' rx='16' fill='%23f59e0b'/><text x='60' y='68' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'>Mug</text></svg>"
+  },
+  {
+    "id": 5,
+    "title": "Mechanical Keyboard",
+    "price": 120.0,
+    "description": "Compact 75% mechanical keyboard with tactile switches.",
+    "category": "electronics",
+    "image": "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='120' height='120'><rect width='120' height='120' rx='16' fill='%23ef4444'/><text x='60' y='68' font-size='15' text-anchor='middle' fill='white' font-family='sans-serif'>Keyboard</text></svg>"
+  },
+  {
+    "id": 6,
+    "title": "Desk Lamp",
+    "price": 34.75,
+    "description": "Adjustable LED desk lamp with warm and cool modes.",
+    "category": "home",
+    "image": "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='120' height='120'><rect width='120' height='120' rx='16' fill='%2306b6d4'/><text x='60' y='68' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'>Lamp</text></svg>"
+  }
+]

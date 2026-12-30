@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import type { Product } from '../../types/shop';
+import productsData from '../../data/products.json';
 
 export interface ProductsState {
   items: Product[];
@@ -10,11 +11,7 @@ export interface ProductsState {
 const initialState: ProductsState = { items: [], status: 'idle', error: null };
 
 export const fetchProducts = createAsyncThunk('products/fetchProducts', async () => {
-  const response = await fetch('https://fakestoreapi.com/products');
-  if (!response.ok) {
-    throw new Error('Failed to fetch products');
-  }
-  const data: Product[] = await response.json();
+  const data: Product[] = await Promise.resolve(productsData);
   return data;
 });
 
