@@ -18,6 +18,7 @@ import { App } from './App.tsx';
 import { Provider } from 'react-redux';
 import { store } from './store/index';
 import { ThemeProvider } from './context/ThemeContext.tsx';
+import './index.css';
 
 const rootElement = document.querySelector('#root');
 if (!rootElement) {

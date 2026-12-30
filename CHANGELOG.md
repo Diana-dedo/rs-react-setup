@@ -29,3 +29,15 @@
 - **Date:** 2026-12-29
 - **Decision:** Hydrate initial cart state using `configureStore`'s `preloadedState` with `try/catch` validation, and persist updates to `localStorage` via `store.subscribe()`.
 - **Rationale:** Keeps storage synchronization decoupled from React components while safely guarding against corrupted JSON in `localStorage`.
+
+## Decision 6: Theme Management via Context API
+
+- **Date:** 2026-12-29
+- **Decision:** Implement light/dark theme switching via `ThemeContext` and `ThemeProvider`, persisting the choice in `localStorage` and toggling `data-theme` on `document.documentElement` inside `useEffect`.
+- **Rationale:** Satisfies the requirement for app-wide theme toggling without direct DOM manipulation outside `useEffect`, while providing a custom `useTheme` hook that fails fast if used outside the provider.
+
+## Decision 7: View Navigation and Sticky Cart Summary Layout
+
+- **Date:** 2026-12-29
+- **Decision:** Implement lightweight tab/view navigation (`catalog` and `about` views) managed in `App.tsx` while keeping `Header` (with theme toggle) and `CartSummary` mounted outside the view switch.
+- **Rationale:** Avoids extra router dependencies and sub-path issues on GitHub Pages while guaranteeing instant view switching and persistent cart summary visibility across navigation.
