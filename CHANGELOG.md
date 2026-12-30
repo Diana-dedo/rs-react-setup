@@ -47,3 +47,11 @@
 - **Date:** 2026-12-30
 - **Decision:** Replace the external `fakestoreapi.com` network request with a local `src/data/products.json` catalog while keeping the `fetchProducts` async thunk interface intact.
 - **Rationale:** `fakestoreapi.com` returned CORS/network failures from localhost, whereas a local JSON file (explicitly permitted by the task spec) guarantees fast, deterministic rendering and reliable E2E tests.
+
+## Session Summary — Unit and E2E Tests Complete
+
+- **Date:** 2026-12-30
+- **Completed:**
+  - Added integration and unit tests in `src/App.test.tsx` covering product rendering, cart operations, view navigation, and `ThemeContext` (achieving **86.32%** statement coverage, above the 80% threshold).
+  - Replaced starter smoke spec with `e2e/cart.spec.ts` and `e2e/theme.spec.ts` covering add to cart, quantity updates, navigation/reload persistence, and theme switching against `pnpm build && pnpm preview`.
+  - Verified `pnpm lint`, `pnpm format`, `pnpm coverage`, and `pnpm e2e` all pass cleanly.
