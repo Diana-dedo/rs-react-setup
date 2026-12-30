@@ -24,12 +24,12 @@ function BrokenThemeConsumer() {
   return null;
 }
 
-describe('App', () => {
-  beforeEach(() => {
-    localStorage.clear();
-    document.documentElement.dataset.theme = 'light';
-  });
+beforeEach(() => {
+  localStorage.clear();
+  document.documentElement.dataset.theme = 'light';
+});
 
+describe('App Cart', () => {
   it('renders the starting heading', async () => {
     renderApp();
     expect(await screen.findByRole('heading', { name: /mini-shop/iu })).toBeInTheDocument();
@@ -67,7 +67,9 @@ describe('App', () => {
     await user.click(removeButton);
     expect(screen.getByText('Your cart is empty')).toBeInTheDocument();
   });
+});
 
+describe('App Navigation and Theme', () => {
   it('switches views and keeps cart summary visible', async () => {
     const user = userEvent.setup();
     renderApp();
