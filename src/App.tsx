@@ -6,15 +6,38 @@
  * build it in small, understood steps. Replace this component as you go, and
  * record each decision in CHANGELOG.md.
  */
+import { useState } from 'react';
+import { Header } from './components/Header';
+import type { ShopView } from './components/Header';
+import { ProductList } from './components/ProductList';
+import { CartSummary } from './components/CartSummary';
+
 export function App() {
+  const [activeView, setActiveView] = useState<ShopView>('catalog');
+
   return (
-    <main>
-      <h1>Mini-shop — start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <div>
+      <Header activeView={activeView} onNavigate={setActiveView} />
+      <div
+        style={{
+          display: 'flex',
+          gap: '2rem',
+          padding: '1rem',
+          alignItems: 'flex-start',
+        }}
+      >
+        <main style={{ flex: 1 }}>
+          {activeView === 'catalog' ? (
+            <ProductList />
+          ) : (
+            <section>
+              <h2>About Mini-shop</h2>
+              <p>Built with Redux Toolkit and React Context.</p>
+            </section>
+          )}
+        </main>
+        <CartSummary />
+      </div>
+    </div>
   );
 }
