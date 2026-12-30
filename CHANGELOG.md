@@ -41,3 +41,9 @@
 - **Date:** 2026-12-29
 - **Decision:** Implement lightweight tab/view navigation (`catalog` and `about` views) managed in `App.tsx` while keeping `Header` (with theme toggle) and `CartSummary` mounted outside the view switch.
 - **Rationale:** Avoids extra router dependencies and sub-path issues on GitHub Pages while guaranteeing instant view switching and persistent cart summary visibility across navigation.
+
+## Decision 8: Switch Product Data Source to Local products.json
+
+- **Date:** 2026-12-30
+- **Decision:** Replace the external `fakestoreapi.com` network request with a local `src/data/products.json` catalog while keeping the `fetchProducts` async thunk interface intact.
+- **Rationale:** `fakestoreapi.com` returned CORS/network failures from localhost, whereas a local JSON file (explicitly permitted by the task spec) guarantees fast, deterministic rendering and reliable E2E tests.
